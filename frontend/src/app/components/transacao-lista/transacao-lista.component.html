@@ -1,0 +1,69 @@
+<div class="card-lista">
+  <div class="topo-lista">
+    <h2>Movimentações Financeiras ({{ transacoesFiltradas.length }})</h2>
+
+    <div class="filtros">
+      <select [(ngModel)]="filtroTipo" aria-label="Filtrar por tipo">
+        <option value="">Todos os tipos</option>
+        <option value="receita">Apenas Receitas</option>
+        <option value="despesa">Apenas Despesas</option>
+      </select>
+
+      <select [(ngModel)]="filtroCategoria" aria-label="Filtrar por categoria">
+        <option value="">Todas as categorias</option>
+        <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+      </select>
+
+      <button
+        type="button"
+        class="btn-limpar"
+        *ngIf="filtroCategoria || filtroTipo"
+        (click)="limparFiltros()"
+      >
+        Limpar
+      </button>
+    </div>
+  </div>
+
+  <div class="tabela-wrapper" *ngIf="transacoesFiltradas.length > 0; else vazio">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Descrição</th>
+          <th>Categoria</th>
+          <th>Tipo</th>
+          <th class="direita">Valor</th>
+          <th class="centro">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of transacoesFiltradas">
+          <td>{{ item.data | date:'dd/MM/yyyy':'UTC' }}</td>
+          <td class="desc">{{ item.descricao }}</td>
+          <td>
+            <span class="badge-categoria" [ngStyle]="obterEstiloCategoria(item.categoria)">
+              {{ item.categoria }}
+            </span>
+          </td>
+          <td>
+            <span [class]="item.tipo === 'receita' ? 'tag-receita' : 'tag-despesa'">
+              {{ item.tipo === 'receita' ? 'Receita' : 'Despesa' }}
+            </span>
+          </td>
+          <td class="direita valor" [class.positivo]="item.tipo === 'receita'" [class.negativo]="item.tipo === 'despesa'">
+            {{ item.tipo === 'despesa' ? '- ' : '+ ' }}{{ item.valor | currency:'BRL':'symbol':'1.2-2' }}
+          </td>
+          <td class="centro acoes-celula">
+            <button type="button" class="btn-editar" [disabled]="ocupado" (click)="editar.emit(item)" title="Editar">Editar</button>
+            <button type="button" class="btn-excluir" [disabled]="ocupado" (click)="item._id && excluir.emit(item._id)" title="Excluir">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #vazio>
+    <p class="estado-vazio">Nenhuma movimentação encontrada para os filtros selecionados.</p>
+  </ng-template>
+</div>

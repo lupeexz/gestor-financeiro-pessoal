@@ -1,0 +1,70 @@
+<div class="card-form">
+  <h2>{{ transacaoEdicao ? 'Editar Movimentação' : 'Nova Movimentação' }}</h2>
+
+  <form (ngSubmit)="onSubmit(f)" #f="ngForm">
+    <fieldset [disabled]="ocupado">
+      <div class="form-grid">
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <input
+            id="descricao"
+            type="text"
+            name="descricao"
+            [(ngModel)]="form.descricao"
+            placeholder="Ex: Supermercado, Salário..."
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="valor">Valor (R$)</label>
+          <input
+            id="valor"
+            type="number"
+            name="valor"
+            [(ngModel)]="form.valor"
+            step="0.01"
+            min="0.01"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" name="tipo" [(ngModel)]="form.tipo" required>
+            <option value="receita">Receita (Entrada)</option>
+            <option value="despesa">Despesa (Saída)</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria" [(ngModel)]="form.categoria" required>
+            <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="data">Data</label>
+          <input
+            id="data"
+            type="date"
+            name="data"
+            [(ngModel)]="form.data"
+            required
+          />
+        </div>
+      </div>
+
+      <p *ngIf="erro" role="alert">{{ erro }}</p>
+      <div class="acoes">
+        <button type="submit" class="btn-primario" [disabled]="!f.valid || ocupado">
+          {{ transacaoEdicao ? 'Atualizar' : 'Adicionar' }}
+        </button>
+        <button type="button" class="btn-secundario" *ngIf="transacaoEdicao" (click)="cancelarEdicao.emit()">
+          Cancelar
+        </button>
+      </div>
+    </fieldset>
+  </form>
+</div>

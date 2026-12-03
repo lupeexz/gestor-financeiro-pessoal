@@ -1,0 +1,54 @@
+<header class="header">
+  <div class="container">
+    <h1>Gestor Financeiro Pessoal</h1>
+    <p>Controle suas receitas, despesas e acompanhe seu saldo em tempo real</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="alerta-erro" *ngIf="erroApi" role="alert">
+    {{ erroApi }}
+    <button *ngIf="falhaAoCarregar" type="button" (click)="carregarTransacoes()">Tentar novamente</button>
+  </div>
+
+  <p *ngIf="carregando" role="status">Carregando movimentações…</p>
+
+  <!-- Cards de Resumo / Saldo -->
+  <section class="resumo-grid">
+    <div class="card-resumo receita">
+      <span>Receitas</span>
+      <strong>{{ totalReceitas | currency:'BRL':'symbol':'1.2-2' }}</strong>
+    </div>
+
+    <div class="card-resumo despesa">
+      <span>Despesas</span>
+      <strong>{{ totalDespesas | currency:'BRL':'symbol':'1.2-2' }}</strong>
+    </div>
+
+    <div class="card-resumo saldo" [class.negativo]="saldo < 0">
+      <span>Saldo Atual</span>
+      <strong>{{ saldo | currency:'BRL':'symbol':'1.2-2' }}</strong>
+    </div>
+  </section>
+
+  <!-- Formulário de Cadastro / Edição -->
+  <app-transacao-form
+    [ocupado]="processando || carregando || falhaAoCarregar"
+    [cadastroConcluido]="cadastroConcluido"
+    [transacaoEdicao]="transacaoEmEdicao"
+    (salvar)="onSalvarTransacao($event)"
+    (cancelarEdicao)="onCancelarEdicao()"
+  ></app-transacao-form>
+
+  <!-- Gráfico de Pizza (Bônus) + Listagem com Filtros -->
+  <div class="conteudo-principal">
+    <app-grafico-categorias [transacoes]="transacoes"></app-grafico-categorias>
+
+    <app-transacao-lista
+      [ocupado]="processando || carregando || falhaAoCarregar"
+      [transacoes]="transacoes"
+      (editar)="onEditarTransacao($event)"
+      (excluir)="onExcluirTransacao($event)"
+    ></app-transacao-lista>
+  </div>
+</main>

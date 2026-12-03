@@ -1,0 +1,148 @@
+.card-lista {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.topo-lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtros select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.btn-limpar {
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.tabela-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+th {
+  font-weight: 600;
+  color: #475569;
+  background-color: #f8fafc;
+}
+
+.direita {
+  text-align: right;
+}
+
+.centro {
+  text-align: center;
+}
+
+.desc {
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.badge-categoria {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-receita {
+  color: #15803d;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.tag-despesa {
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.valor {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.positivo {
+  color: #16a34a;
+}
+
+.negativo {
+  color: #dc2626;
+}
+
+.acoes-celula {
+  white-space: nowrap;
+}
+
+.btn-editar, .btn-excluir {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 3px;
+}
+
+.btn-editar {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-editar:hover {
+  background: #bae6fd;
+}
+
+.btn-excluir {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-excluir:hover {
+  background: #fecaca;
+}
+
+.estado-vazio {
+  text-align: center;
+  padding: 32px 16px;
+  color: #64748b;
+}
